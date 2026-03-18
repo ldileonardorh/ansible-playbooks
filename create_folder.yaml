@@ -1,0 +1,14 @@
+- name: Create folder on remote host
+  hosts: all
+  gather_facts: false
+
+  tasks:
+
+    - name: Create folder 1
+      ansible.builtin.file:
+        path: "/home/fedora/{{ awx_job_id }}"
+        state: directory
+
+    - name: Print hostname
+      ansible.builtin.command: hostname
+    
